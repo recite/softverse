@@ -35,7 +35,8 @@ from dataclasses import replace
 from functools import cache
 from typing import TYPE_CHECKING
 
-from tree_sitter_language_pack import get_parser
+from tree_sitter import Parser
+from tree_sitter_language_pack import get_language
 
 from softverse.detect.types import ExtractResult, Mention, ParseReport
 from softverse.model.enums import Construct, Language, ParseStatus
@@ -151,7 +152,7 @@ _CONDITIONAL_CALLEES = {"tryCatch", "try", "suppressWarnings", "suppressMessages
 
 @cache
 def _parser():
-    return get_parser("r")
+    return Parser(get_language("r"))
 
 
 def _text(node: Node, source: bytes) -> str:
