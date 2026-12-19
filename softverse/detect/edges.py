@@ -25,7 +25,8 @@ import re
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from tree_sitter_language_pack import get_parser
+from tree_sitter import Parser
+from tree_sitter_language_pack import get_language
 
 from softverse.model.enums import Language
 from softverse.stata.lexer import lex
@@ -102,7 +103,7 @@ def includes(text: str, language: Language) -> Edges:
 
 def _r_includes(text: str) -> Edges:
     data = text.encode("utf-8")
-    tree = get_parser("r").parse(data)
+    tree = Parser(get_language("r")).parse(data)
     targets: list[str] = []
     unresolved = 0
     stack = [tree.root_node]

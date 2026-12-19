@@ -20,4 +20,9 @@ exclude = [
   'pypistats\.org/api/packages$',
   'Statapackagesearch/$',
   'zenodo\.org/api/files/bkt',
+  # Made-up record IDs that tests assert appear in built URLs and pages.
+  'zenodo\.org/api/records/17387697/files/a%20b\.zip/content',
+  'doi\.org/10\.7910/DVN/ABC123',
+  'doi\.org/10\.7910/DVN/AAA$',
+  'zenodo\.org/records/123$',
 ]

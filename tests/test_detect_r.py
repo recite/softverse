@@ -251,10 +251,11 @@ def test_r_grammar_contract():
     used `namespace_get`). Without this, an upgrade would return zero mentions
     for every R file in the corpus and look like a finding.
     """
-    from tree_sitter_language_pack import get_parser
+    from tree_sitter import Parser
+    from tree_sitter_language_pack import get_language
 
     src = b'library(x)\npkg::fun()\n"s"\n# c\n'
-    root = get_parser("r").parse(src).root_node
+    root = Parser(get_language("r")).parse(src).root_node
     types = set()
     stack = [root]
     while stack:
