@@ -1,4 +1,6 @@
+<!-- py-canon:title:start -->
 ### Softverse: measuring software use in social science replication code
+<!-- py-canon:title:end -->
 
 [![CI](https://github.com/recite/softverse/actions/workflows/ci.yml/badge.svg)](https://github.com/recite/softverse/actions/workflows/ci.yml)
 [![PyPI version](https://img.shields.io/pypi/v/softverse.svg)](https://pypi.python.org/pypi/softverse)
