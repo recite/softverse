@@ -24,12 +24,13 @@ The frame is every deposit in 80 journal collections:
 
 - **13,985** deposits held code or a dependency manifest,
   and 13,245 held analyzable code.
-- **447,289** files were collected; 146,482 are
-  analyzed once vendored libraries and duplicate copies are set aside.
-- **14,853,082** package references were extracted from them,
-  resolving to **4,565** packages.
+- **447,289** files were collected; 146,482 met
+  the file analysis criteria.
+- **14,853,082** mentions were extracted across the corpus, including
+  built-in commands and mentions recovered by fallback decoding.
+  Resolved third-party uses cover **4,565** packages.
 
-| Language | Deposits with code |
+| Language | Deposits with an analyzable file or mention |
 |---|---:|
 | Stata | 8,942 |
 | R | 6,471 |
@@ -47,9 +48,9 @@ tables and the code text are at
 
 Precisely: **software referenced in deposited replication code.**
 
-> Among replication deposits in collection *J* containing at least one
-> analyzable script in language *L*, the share that statically reference
-> package *P*.
+> Among replication deposits in collection *J* with an analyzable file or
+> an extracted mention in language *L*, the share that statically reference
+> package *P* in that language.
 
 A reference is not a run. A deposit can load a package in an older script or
 inside a branch that never executes, and code the author kept out of the
@@ -60,9 +61,10 @@ The unit is the **deposit**, not the mention. A deposit calling `ggplot2` two
 hundred times is one user of `ggplot2`; a mention-weighted ranking would rank
 whichever deposits happen to be largest.
 
-Every count carries its denominator. "273 deposits use `estout`" is reported
-as 273 of 469, where 469 counts the deposits containing analyzable Stata and
-not the deposits overall.
+Every count carries its denominator. For example, the Stata denominator
+includes deposits with an analyzable Stata file and those whose only
+Stata evidence is a mention in a notebook or a file read with fallback
+decoding. Each deposit counts once.
 
 ## Sampling frame
 

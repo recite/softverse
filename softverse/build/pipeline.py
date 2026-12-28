@@ -495,7 +495,7 @@ def build(
                     local_modules=deposit_modules,
                 )
                 if resolved.resolution is Resolution.UNKNOWN:
-                    result.unknown[(mention.raw_name, str(language))] += 1
+                    result.unknown[(mention.raw_name, str(mention_language))] += 1
                 result.mentions.append(
                     {
                         # The mention's position in its file is the key. It was
@@ -623,8 +623,6 @@ def corroborate_remote_installs(result: BuildResult) -> None:
         row["resolution"] = str(Resolution.KNOWN_CURRENT)
         row["resolved_package"] = row["raw_name"]
         row["ecosystem"] = str(ecosystem)
-        # The counter is keyed by the *file's* language, so an R chunk in a
-        # literate document sits under another key and is left alone.
         key = (row["raw_name"], str(Language.R))
         if key in result.unknown:
             result.unknown[key] -= 1

@@ -43,4 +43,4 @@ def test_write_readme_replaces_only_the_block(tmp_path):
     assert "stale" not in text
     assert "8 deposits in all" in text
     assert "| R | 2 |" in text
-    assert "**1,234** package references" in text
+    assert "**1,234** mentions were extracted across the corpus" in text

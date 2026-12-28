@@ -100,3 +100,9 @@ def test_a_cran_package_at_the_deposit_root_is_the_authors(tmp_path, registry):
         {"DESCRIPTION": "Package: sandwich\nVersion: 3.0\n", "R/vcov.R": "x <- 1\n"},
     )
     assert "R/vcov.R" in _in_analysis(build(corpus, registry))
+
+
+def test_unknowns_follow_the_chunk_language(tmp_path, registry):
+    corpus = _deposit(tmp_path, {"analysis.Rmd": "```{r}\nlibrary(unlistedpkg)\n```\n"})
+    result = build(corpus, registry)
+    assert result.unknown == {("unlistedpkg", "r"): 1}
