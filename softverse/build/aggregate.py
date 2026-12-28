@@ -83,6 +83,23 @@ def write_csv(rows: list[dict], path: Path) -> None:
     pd.DataFrame(rows).to_parquet(path.with_suffix(".parquet"), index=False)
 
 
+def language_deposits(con: duckdb.DuckDBPyConnection) -> None:
+    """Share the package denominator between pooled and collection counts.
+
+    A file can yield mentions in an embedded language or after fallback
+    decoding. Every such deposit must be eligible in the mention's language.
+    """
+    con.execute(
+        """
+        CREATE TEMP TABLE at_risk AS
+        SELECT DISTINCT source, collection_id, language, dataset_doi
+        FROM files WHERE in_analysis_set
+        UNION
+        SELECT DISTINCT source, collection_id, language, dataset_doi FROM mentions
+        """
+    )
+
+
 def aggregate(files: str, mentions: str, environment: str, out: Path) -> dict[str, int]:
     """Write the six aggregates and `environment_coverage.json` under ``out``.
 
@@ -123,17 +140,7 @@ def aggregate(files: str, mentions: str, environment: str, out: Path) -> dict[st
         GROUP BY dataset_doi, language, resolved_package
         """
     )
-    # The denominator travels with the count: deposits at risk of using an R
-    # package are those containing analyzable R, or that yielded an R mention
-    # (which is what covers notebooks and knitr documents).
-    con.execute(
-        """
-        CREATE TABLE at_risk AS
-        SELECT DISTINCT source, language, dataset_doi FROM files WHERE in_analysis_set
-        UNION
-        SELECT DISTINCT source, language, dataset_doi FROM mentions
-        """
-    )
+    language_deposits(con)
 
     counts: dict[str, int] = {}
 

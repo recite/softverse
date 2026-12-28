@@ -508,12 +508,13 @@ The frame is every deposit in {sum(collections.values())} journal collections:
 
 - **{summary["n_deposits"]:,}** deposits held code or a dependency manifest,
   and {summary["n_deposits_analyzable"]:,} held analyzable code.
-- **{trawled["n_files"]:,}** files were collected; {summary["n_files_analyzable"]:,} are
-  analyzed once vendored libraries and duplicate copies are set aside.
-- **{trawled["n_mentions"]:,}** package references were extracted from them,
-  resolving to **{summary["n_packages"]:,}** packages.
+- **{trawled["n_files"]:,}** files were collected; {summary["n_files_analyzable"]:,} met
+  the file analysis criteria.
+- **{trawled["n_mentions"]:,}** mentions were extracted across the corpus, including
+  built-in commands and mentions recovered by fallback decoding.
+  Resolved third-party uses cover **{summary["n_packages"]:,}** packages.
 
-| Language | Deposits with code |
+| Language | Deposits with an analyzable file or mention |
 |---|---:|
 {rows}
 

@@ -12,9 +12,10 @@ from __future__ import annotations
 import csv
 import json
 
+import duckdb
 import pytest
 
-from softverse.build.aggregate import aggregate
+from softverse.build.aggregate import aggregate, language_deposits
 from softverse.model.io import write_table
 
 A, B = "doi:10.7910/DVN/AAAAAA", "zenodo:1"
@@ -195,3 +196,15 @@ def test_counts_deposits_not_mentions_and_carries_the_denominator(tally):
     assert coverage["r_version"] == {"deposits_carrying": 1, "deposits_eligible": 2}
     assert coverage["stata_version"]["deposits_eligible"] == 1, "notebooks count"
     assert coverage["python_version"]["deposits_eligible"] == 1
+
+
+def test_collection_denominator_includes_mentions_and_files_once(tally):
+    with duckdb.connect() as con:
+        con.execute(f"CREATE VIEW files AS SELECT * FROM '{tally}/files.parquet'")
+        con.execute(f"CREATE VIEW mentions AS SELECT * FROM '{tally}/mentions.parquet'")
+        language_deposits(con)
+        assert set(con.execute("SELECT * FROM at_risk").fetchall()) == {
+            ("dataverse", "c", "r", A),
+            ("zenodo", "c", "notebook", B),
+            ("zenodo", "c", "python", B),
+        }
