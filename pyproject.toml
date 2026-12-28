@@ -37,7 +37,7 @@ dependencies = [
     "packaging>=26.4",
     "remotezip>=0.12.6",
     "requests>=2.34.2",
-    "urllib3>=2.7.0",
+    "urllib3>=2.8.1",
     "stdlib-list>=0.12.0",
 ]
 
@@ -67,7 +67,7 @@ Data = "https://recite.github.io/softverse/data/"
 # has to resolve from here.
 [dependency-groups]
 dev = [
-    "ruff>=0.17.7",
+    "ruff>=0.17.8",
     "pre-commit>=4.7.0",
     "twine>=7.0.0",
     # The paper's figures, not the package's.
@@ -76,7 +76,7 @@ dev = [
     { include-group = "docs" },
     "pyright>=1.1.414",
     "pydoclint>=0.12.0",
-    "huggingface-hub>=2.7.0",
+    "huggingface-hub>=2.8.0",
     "datasets>=5.2.0",
 ]
 test = [
