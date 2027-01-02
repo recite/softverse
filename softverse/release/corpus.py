@@ -575,7 +575,7 @@ def _write_contents(con: duckdb.DuckDBPyConnection, out: Path) -> int:
         decoded = decode(data)
         try:
             exact = decoded.text.encode(decoded.encoding) == data
-        except (UnicodeEncodeError, LookupError):
+        except UnicodeEncodeError, LookupError:
             exact = False
         buffer.append(
             {

@@ -219,7 +219,7 @@ def extract_zip(
                 try:
                     with zf.open(info) as src:
                         _copy_within_budget(src, target, budget, archive.name)
-                except (NotImplementedError, RuntimeError):
+                except NotImplementedError, RuntimeError:
                     # zipfile raises these, not BadZipFile, for Deflate64 and
                     # for encrypted members; unhandled, one such member failed
                     # the whole deposit.

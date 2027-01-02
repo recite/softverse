@@ -172,7 +172,7 @@ def read_rate_headers(response: httpx.Response) -> tuple[int, int] | None:
     try:
         remaining = int(response.headers["x-ratelimit-remaining"])
         limit = int(response.headers["x-ratelimit-limit"])
-    except (KeyError, ValueError):
+    except KeyError, ValueError:
         return None
     return remaining, limit
 

@@ -154,7 +154,7 @@ def read_renv_lock(text: str) -> ManifestRead | None:
     """
     try:
         payload = json.loads(text)
-    except (json.JSONDecodeError, ValueError):
+    except json.JSONDecodeError, ValueError:
         return None
     if not isinstance(payload, dict):
         return None
@@ -260,7 +260,7 @@ def read_notebook_environment(text: str) -> ManifestRead | None:
     """
     try:
         payload = json.loads(text)
-    except (json.JSONDecodeError, ValueError):
+    except json.JSONDecodeError, ValueError:
         return None
     if not isinstance(payload, dict):
         return None

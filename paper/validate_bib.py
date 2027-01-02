@@ -119,7 +119,7 @@ def registered_title(client: httpx.Client, doi: str) -> str | None:
             titles = response.json()["message"].get("title") or []
             if titles:
                 return titles[0]
-    except (httpx.HTTPError, KeyError, json.JSONDecodeError):
+    except httpx.HTTPError, KeyError, json.JSONDecodeError:
         pass
     # Datasets and software register with DataCite, not Crossref.
     try:
@@ -130,7 +130,7 @@ def registered_title(client: httpx.Client, doi: str) -> str | None:
                 .get("titles", [{}])[0]
                 .get("title")
             )
-    except (httpx.HTTPError, KeyError, IndexError, json.JSONDecodeError):
+    except httpx.HTTPError, KeyError, IndexError, json.JSONDecodeError:
         pass
     return None
 
