@@ -25,6 +25,7 @@ import html
 import json
 import re
 import sys
+import time
 import unicodedata
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
@@ -189,6 +190,8 @@ def validate(entries: list[Entry]) -> list[Result]:
                 else:
                     results.append(Result(entry.key, ok=True, reason="verified by URL"))
                 continue
+            # Crossref limits anonymous requests to five per second.
+            time.sleep(0.25)
             found = registered_title(client, entry.doi)
             if found is None:
                 results.append(
