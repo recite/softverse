@@ -122,7 +122,7 @@ class Ledger:
                 try:
                     payload = json.loads(line)
                     self._records[payload["dataset_doi"]] = DatasetRecord(**payload)
-                except (json.JSONDecodeError, KeyError, TypeError):
+                except json.JSONDecodeError, KeyError, TypeError:
                     # A line truncated by a kill. Skip it; the dataset simply
                     # looks unattempted and gets retried, which is correct.
                     bad += 1

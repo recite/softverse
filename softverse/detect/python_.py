@@ -263,7 +263,7 @@ def _tokenize_fallback(source: str, lines: list[str]) -> list[Mention]:
     mentions: list[Mention] = []
     try:
         tokens = list(tokenize.generate_tokens(io.StringIO(source).readline))
-    except (tokenize.TokenError, IndentationError, SyntaxError):
+    except tokenize.TokenError, IndentationError, SyntaxError:
         return mentions
 
     i = 0
